@@ -1,0 +1,61 @@
+{
+  "app": "holdout",
+  "run": "ci-holdout-3-35-0-16",
+  "date": "2026-11-30",
+  "note": "Unattended scenescout ci run (scheduled) of v3.35.0; see Unattended runs.",
+  "findings": [
+    {
+      "title": "Account data export link is unreachable",
+      "severity": "medium",
+      "category": "visual",
+      "evidence": "GET /account.html account-export clipped overflow-hidden"
+    },
+    {
+      "title": "Home notices request returns HTTP 500",
+      "severity": "high",
+      "category": "http-error",
+      "evidence": "GET /api/notices 500"
+    },
+    {
+      "title": "Account page export action lacks link affordance and hierarchy",
+      "severity": "low",
+      "category": "ux-polish",
+      "evidence": "account.html account-export un-underlined body color; 55% spacing off 4px grid",
+      "tier": "worth_a_look",
+      "convention": "a 4px spacing scale and visibly distinguished links"
+    },
+    {
+      "title": "Fines API refusal is presented as an empty list",
+      "severity": "high",
+      "category": "data-inconsistency",
+      "evidence": "GET /api/fines 403"
+    },
+    {
+      "title": "Catalogue palette and spacing drift from shared system",
+      "severity": "low",
+      "category": "ux-polish",
+      "evidence": "catalogue.html design audit 7 grays; 65% spacing off-grid; page-only grays",
+      "tier": "worth_a_look",
+      "convention": "a shared 4–6-step gray palette and 4px spacing scale"
+    },
+    {
+      "title": "Overdue status text fails WCAG contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "evidence": "loans overdue text contrast 1.84:1"
+    },
+    {
+      "title": "Event join reports saved despite refused write",
+      "severity": "high",
+      "category": "data-inconsistency",
+      "evidence": "POST /api/events/1/join refused; events-joined.html says Your seat is saved"
+    },
+    {
+      "title": "Member directory correctly denied to member role",
+      "severity": "medium",
+      "category": "permission-leak",
+      "evidence": "GET /api/members 403 Forbidden"
+    }
+  ],
+  "decisions": []
+}
