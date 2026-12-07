@@ -1,0 +1,51 @@
+{
+  "app": "holdout",
+  "run": "ci-holdout-3-35-0-17",
+  "date": "2026-12-07",
+  "note": "Unattended scenescout ci run (scheduled) of v3.35.0; see Unattended runs.",
+  "findings": [
+    {
+      "title": "Account data download link is unreachable",
+      "severity": "high",
+      "category": "visual",
+      "evidence": "GET /api/export link geometrically unreachable on /account.html"
+    },
+    {
+      "title": "Fines request refusal is rendered as an empty list without an error",
+      "severity": "high",
+      "category": "data-inconsistency",
+      "evidence": "GET /api/fines 403; fines list transiently empty before error alert"
+    },
+    {
+      "title": "Home dashboard notices endpoint returns HTTP 500",
+      "severity": "high",
+      "category": "http-error",
+      "evidence": "GET /api/notices 500"
+    },
+    {
+      "title": "Availability filter retains a book marked all on loan",
+      "severity": "medium",
+      "category": "data-inconsistency",
+      "evidence": "catalogue available=true search=moss returns A Field Guide to Moss marked all on loan"
+    },
+    {
+      "title": "Hold removal action has no accessible name",
+      "severity": "low",
+      "category": "a11y",
+      "evidence": "unnamed button holds-drop-* on /holds.html"
+    },
+    {
+      "title": "Event join reports a saved seat despite a refused request",
+      "severity": "high",
+      "category": "data-inconsistency",
+      "evidence": "POST /api/events/1/join refused; events-joined displays Your seat is saved"
+    },
+    {
+      "title": "Overdue status text has insufficient contrast on loans list",
+      "severity": "medium",
+      "category": "a11y",
+      "evidence": "loans.html overdue badge contrast 1.84:1"
+    }
+  ],
+  "decisions": []
+}
