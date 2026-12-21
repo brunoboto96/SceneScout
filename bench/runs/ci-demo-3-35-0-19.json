@@ -1,0 +1,85 @@
+{
+  "app": "demo",
+  "run": "ci-demo-3-35-0-19",
+  "date": "2026-12-21",
+  "note": "Unattended scenescout ci run (scheduled) of v3.35.0; see Unattended runs.",
+  "findings": [
+    {
+      "title": "Dashboard chart image returns 404",
+      "severity": "medium",
+      "category": "http-error",
+      "evidence": "GET /img/weekly-chart.png 404"
+    },
+    {
+      "title": "Dashboard actions overlap the bulk-import badge",
+      "severity": "medium",
+      "category": "visual",
+      "evidence": "dashboard All orders overlaps New: bulk import 85%"
+    },
+    {
+      "title": "Scheduled reports page provides no way forward",
+      "severity": "high",
+      "category": "dead-end",
+      "evidence": "GET /reports-scheduled.html main Scheduled reports, interactables=0"
+    },
+    {
+      "title": "Export CSV throws when report rows are unavailable",
+      "severity": "medium",
+      "category": "page-error",
+      "evidence": "reports-export-csv: Cannot read properties of undefined (reading 'rows')"
+    },
+    {
+      "title": "Approvals page spacing uses ad-hoc 10px and 14px padding",
+      "severity": "low",
+      "category": "ux-polish",
+      "evidence": "approvals.html padding: 10px×22, 14px×22; 0% on 4px grid",
+      "tier": "worth_a_look",
+      "convention": "a 4px spacing scale"
+    },
+    {
+      "title": "Customer rows use ad-hoc 10px and 14px padding",
+      "severity": "low",
+      "category": "ux-polish",
+      "evidence": "customers.html padding: 10px×42, 14px×42; 0% on 4px grid",
+      "tier": "worth_a_look",
+      "convention": "a 4px spacing scale"
+    },
+    {
+      "title": "Inventory page has no visually dominant next action",
+      "severity": "low",
+      "category": "ux-polish",
+      "evidence": "inventory.html task-efficiency no visually dominant action"
+    },
+    {
+      "title": "Settings reports saved without a request",
+      "severity": "high",
+      "category": "data-inconsistency",
+      "evidence": "settings Save changes zero network requests; status Saved"
+    },
+    {
+      "title": "Archived orders API failure is rendered as an empty list",
+      "severity": "high",
+      "category": "data-inconsistency",
+      "evidence": "GET /api/orders?status=archived 500; orders register empty state with no error"
+    },
+    {
+      "title": "New order accepts malformed confirmation email",
+      "severity": "medium",
+      "category": "data-inconsistency",
+      "evidence": "POST /api/orders accepted confirmation email invalid-email"
+    },
+    {
+      "title": "Optional confirmation email field has no persistent accessible label",
+      "severity": "medium",
+      "category": "a11y",
+      "evidence": "orders-new.html new-order-email placeholder-only label"
+    },
+    {
+      "title": "New order helper text has insufficient contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "evidence": "orders-new helper text contrast 1.73:1"
+    }
+  ],
+  "decisions": []
+}

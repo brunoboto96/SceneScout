@@ -1,0 +1,51 @@
+{
+  "app": "holdout",
+  "run": "ci-holdout-3-35-0-19",
+  "date": "2026-12-21",
+  "note": "Unattended scenescout ci run (scheduled) of v3.35.0; see Unattended runs.",
+  "findings": [
+    {
+      "title": "Home notices endpoint returns HTTP 500",
+      "severity": "high",
+      "category": "http-error",
+      "evidence": "GET /api/notices 500"
+    },
+    {
+      "title": "Account data export link is unreachable due to clipping",
+      "severity": "high",
+      "category": "visual",
+      "evidence": "account.html account-export link clipped by overflow-hidden ancestor"
+    },
+    {
+      "title": "Account export link lacks visual link affordance",
+      "severity": "low",
+      "category": "ux-polish",
+      "evidence": "account.html account-export same color as body text without underline"
+    },
+    {
+      "title": "Fines request is refused while the page presents an empty list",
+      "severity": "high",
+      "category": "data-inconsistency",
+      "evidence": "GET /api/fines 403; empty fines-rows despite refused request"
+    },
+    {
+      "title": "Events join reports success despite refused write",
+      "severity": "high",
+      "category": "data-inconsistency",
+      "evidence": "POST /api/events/1/join refused while UI says Your seat is saved"
+    },
+    {
+      "title": "Overdue status text has insufficient contrast",
+      "severity": "medium",
+      "category": "a11y",
+      "evidence": "loans.html overdue badge contrast 1.84:1"
+    },
+    {
+      "title": "Hold cancellation control has no accessible name",
+      "severity": "low",
+      "category": "a11y",
+      "evidence": "holds.html button holds-drop-32 has empty accessible name"
+    }
+  ],
+  "decisions": []
+}

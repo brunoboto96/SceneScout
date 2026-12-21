@@ -3489,6 +3489,82 @@
       "seconds": 75,
       "costUsd": 0.02062771,
       "archive": "ci-holdout-3-29-0-10"
+    },
+    {
+      "date": "2026-12-21",
+      "app": "demo",
+      "version": "3.35.0",
+      "commit": "89ca197",
+      "source": "scheduled",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "lanes": {
+        "asked": 2,
+        "planned": 2,
+        "ran": 2
+      },
+      "dedup": "judge",
+      "key": "6daa97e78d",
+      "recall": {
+        "found": 7,
+        "expected": 13
+      },
+      "precision": {
+        "correct": 9,
+        "labelled": 10,
+        "low": "90%",
+        "high": "90%"
+      },
+      "brier": null,
+      "stop": "done",
+      "turns": 79,
+      "tokens": {
+        "input": 2339762,
+        "cachedInput": 2291618,
+        "output": 4191
+      },
+      "seconds": 89,
+      "costUsd": 0.02982608,
+      "archive": "ci-demo-3-35-0-19"
+    },
+    {
+      "date": "2026-12-21",
+      "app": "holdout",
+      "version": "3.35.0",
+      "commit": "89ca197",
+      "source": "scheduled",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "lanes": {
+        "asked": 2,
+        "planned": 2,
+        "ran": 2
+      },
+      "dedup": "judge",
+      "key": "87b7b2ccd5",
+      "recall": {
+        "found": 4,
+        "expected": 10
+      },
+      "precision": {
+        "correct": 5,
+        "labelled": 6,
+        "low": "71%",
+        "high": "86%"
+      },
+      "brier": null,
+      "stop": "done",
+      "turns": 57,
+      "tokens": {
+        "input": 1672310,
+        "cachedInput": 1628055,
+        "output": 3467
+      },
+      "seconds": 56,
+      "costUsd": 0.022439550000000003,
+      "archive": "ci-holdout-3-35-0-19"
     }
   ]
 }
